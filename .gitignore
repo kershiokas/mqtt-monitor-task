@@ -1,0 +1,5 @@
+*.o
+iot_monitor
+*.log
+venv/
+__pycache__/
