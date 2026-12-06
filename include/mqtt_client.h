@@ -6,7 +6,7 @@
 
 typedef struct {
     FILE *log_file;
-    const char *host;
+    const char *topic;
 } ProgramContext;
 
 struct mosquitto *mqtt_client_start(const char *host, int port, ProgramContext *ctx);
