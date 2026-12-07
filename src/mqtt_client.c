@@ -14,7 +14,7 @@ static void on_connect(struct mosquitto *mosq, void *data, int rc) {
 
     int sub_rc = mosquitto_subscribe(mosq, NULL, ctx->topic, 0);
     if(sub_rc != MOSQ_ERR_SUCCESS) {
-        fprintf(stderr, "Failed to subscribe to topic: %s\n", ctx->topic, mosquitto_strerror(sub_rc));
+        fprintf(stderr, "Failed to subscribe to topic %s: %s\n", ctx->topic, mosquitto_strerror(sub_rc));
     }else{
         printf("Subscribed to topic: %s\n", ctx->topic);
     }
