@@ -4,9 +4,12 @@
 #include <mosquitto.h>
 #include <stdio.h>
 
+#include "device.h"
+
 typedef struct {
     FILE *log_file;
     const char *topic;
+    DeviceList devices;
 } ProgramContext;
 
 struct mosquitto *mqtt_client_start(const char *host, int port, ProgramContext *ctx);

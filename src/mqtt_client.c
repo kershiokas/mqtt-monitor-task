@@ -1,4 +1,7 @@
 #include "mqtt_client.h"
+#include "alerts.h"
+#include "device.h"
+#include "parser.h"
 
 #include <stdio.h>
 
@@ -32,13 +35,22 @@ static void on_disconnect(struct mosquitto *mosq, void *data, int rc) {
 }
 
 static void on_message(struct mosquitto *mosq, void *data, const struct mosquitto_message *msg) {
-    (void)data;
-    (void)mosq;
+    ProgramContext *ctx = (ProgramContext *)data;
 
-    if(msg == NULL || msg->payload == NULL || msg->payloadlen == 0) {
+    if(ctx == NULL || msg == NULL || msg->payload == NULL || msg->payloadlen <= 0){
+        fprintf(stderr, "Received empty message\n");
         return;
     }
-     printf("%s -> %.*s\n", msg->topic, msg->payloadlen, (const char *)msg->payload); //temp TODO: parser device alerts
+
+    TelemetryData telemetry;
+    if(!parse_telemetry((const char *)msg->payload,(size_t)msg->payloadlen, &telemetry)){
+        fprintf(stderr, "Ignoring invalid message on topic: %s\n", msg->topic);
+        return;
+    }
+
+    device_list_update(&ctx->devices, &telemetry);
+    device_display(&telemetry, ctx->log_file);
+    alerts_check_and_publish(mosq, &telemetry, ctx->log_file);
 }
 
 struct mosquitto *mqtt_client_start(const char *host, int port, ProgramContext *ctx) {
@@ -81,6 +93,7 @@ void mqtt_client_stop(struct mosquitto *mosq) {
         if (mosquitto_loop_stop(mosq, false) != MOSQ_ERR_SUCCESS) {
             mosquitto_loop_stop(mosq, true);
         }
+        mosquitto_message_callback_set(mosq, NULL);
         mosquitto_destroy(mosq);
     }
     mosquitto_lib_cleanup();

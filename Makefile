@@ -19,3 +19,5 @@ src/%.o: src/%.c $(HDRS)
 
 clean:
 	rm -f $(TARGET) $(OBJS)
+
+	

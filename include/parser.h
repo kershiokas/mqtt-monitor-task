@@ -1,4 +1,4 @@
-#ifdef PARSER_H
+#ifndef PARSER_H
 #define PARSER_H
 
 #include <stdbool.h>
@@ -9,13 +9,13 @@
 
 typedef struct {
     char device_id[DEVICE_ID_MAX_LEN];
-    double temperture;
+    double temperature;
     double humidity;
     int battery;
 
     time_t time;
-} TelemData;
+} TelemetryData;
 
-bool parse_telemetry(const char *payload, size_t payload_len, TelemData *out);
+bool parse_telemetry(const char *payload, size_t payload_len, TelemetryData *out);
 
 #endif // PARSER_H

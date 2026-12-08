@@ -80,10 +80,12 @@ int main(int argc, char *argv[]) {
         .log_file = log_file,
         .topic = "iot/devices/+/telemetry"
     };
+    device_list_init(&ctx.devices);
 
     printf("Connecting to %s:%d...\n", host, port);
     struct mosquitto *mosq = mqtt_client_start(host, port, &ctx);
     if (mosq == NULL) {
+        device_list_free(&ctx.devices);
         if (log_file != NULL) {
             fclose(log_file);
         }
@@ -96,6 +98,7 @@ int main(int argc, char *argv[]) {
 
     printf("\nShutting down...\n");
     mqtt_client_stop(mosq);
+    device_list_free(&ctx.devices);
 
     if (log_file != NULL) {
         fclose(log_file);

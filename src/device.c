@@ -32,7 +32,7 @@ bool device_list_update(DeviceList *list, const TelemetryData *data) {
             list->items[i].temperature = data->temperature;
             list->items[i].humidity = data->humidity;
             list->items[i].battery = data->battery;
-            list->items[i].last_timestamp = data->timestamp;
+            list->items[i].last_timestamp = data->time;
             return true;
         }
     }
@@ -53,7 +53,7 @@ bool device_list_update(DeviceList *list, const TelemetryData *data) {
     d->temperature = data->temperature;
     d->humidity = data->humidity;
     d->battery = data->battery;
-    d->last_timestamp = data->timestamp;
+    d->last_timestamp = data->time;
     list->count++;
 
     return true;
@@ -66,7 +66,7 @@ void device_display(const TelemetryData *data, FILE *log_file) {
 
     char time_str[16] = "--:--:--";
     struct tm tm_buf;
-    if (localtime_r(&data->timestamp, &tm_buf) != NULL) {
+    if (localtime_r(&data->time, &tm_buf) != NULL) {
         strftime(time_str, sizeof(time_str), "%H:%M:%S", &tm_buf);
     }
 

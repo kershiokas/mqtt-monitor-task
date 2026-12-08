@@ -24,7 +24,7 @@ static void send_alert(struct mosquitto *mosq, const TelemetryData *data, const 
     if (cJSON_AddStringToObject(root, "device_id", data->device_id) == NULL ||
         cJSON_AddStringToObject(root, "alert", alert_type) == NULL ||
         cJSON_AddNumberToObject(root, "value", value) == NULL ||
-        cJSON_AddNumberToObject(root, "timestamp", (double)data->timestamp) == NULL) {
+        cJSON_AddNumberToObject(root, "timestamp", (double)data->time) == NULL) {
         fprintf(stderr, "Failed to make alert JSON\n");
         cJSON_Delete(root);
         return;
